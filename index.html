@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baby Shower de Elenna · Lista de regalos</title>
+  <meta name="description" content="Lista de regalos para el baby shower de Elenna. Elige un regalo y resérvalo.">
+  <meta property="og:title" content="Baby Shower de Elenna 🌸">
+  <meta property="og:description" content="Domingo 13 de diciembre · 5:00 p. m. · Elige tu regalo aquí">
+  <meta property="og:image" content="assets/animales.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="petalos" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__fondo" aria-hidden="true"></div>
+    <div class="hero__rayos" aria-hidden="true"></div>
+    <div class="destellos" aria-hidden="true"></div>
+
+    <div class="hero__contenido">
+      <p class="hero__pre">Baby shower</p>
+      <p class="hero__de">de</p>
+      <h1 class="hero__nombre">Elenna</h1>
+      <svg class="floritura" viewBox="0 0 300 40" aria-hidden="true">
+        <g fill="none" stroke="url(#oro)" stroke-width="1.6" stroke-linecap="round">
+          <path d="M150 20 C 135 4, 112 6, 112 20 C 112 30, 126 31, 128 22"/>
+          <path d="M150 20 C 165 4, 188 6, 188 20 C 188 30, 174 31, 172 22"/>
+          <path d="M112 20 C 90 20, 70 30, 48 22 C 36 18, 30 26, 38 28"/>
+          <path d="M188 20 C 210 20, 230 30, 252 22 C 264 18, 270 26, 262 28"/>
+          <path d="M60 22 C 54 12, 64 8, 68 14"/><path d="M240 22 C 246 12, 236 8, 232 14"/>
+        </g>
+        <circle cx="150" cy="20" r="3.2" fill="url(#oro)"/>
+        <circle cx="20" cy="24" r="1.8" fill="url(#oro)"/><circle cx="280" cy="24" r="1.8" fill="url(#oro)"/>
+        <defs><linearGradient id="oro" x1="0" x2="1"><stop offset="0" stop-color="#b8935a"/><stop offset=".5" stop-color="#f1dca6"/><stop offset="1" stop-color="#b8935a"/></linearGradient></defs>
+      </svg>
+      <p class="hero__fecha" id="txtFecha"></p>
+      <div class="info__linea" aria-hidden="true"><span>✦</span></div>
+      <p class="hero__hora" id="txtHora"></p>
+      <p class="hero__lugar" id="txtLugar"></p>
+      <a class="enlace-mapa" id="lnkMapa" target="_blank" rel="noopener">Ver ubicación</a>
+
+      <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva">
+        <div><span id="cDias">0</span><small>días</small></div>
+        <i>·</i>
+        <div><span id="cHoras">0</span><small>horas</small></div>
+        <i>·</i>
+        <div><span id="cMin">0</span><small>min</small></div>
+        <i>·</i>
+        <div><span id="cSeg">0</span><small>seg</small></div>
+      </div>
+    </div>
+
+    <img class="hero__animales" src="assets/animales.jpg" alt="Cervatilla, conejita y zorrito en un prado de flores">
+    <svg class="hero__onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 C 240 120, 480 0, 720 50 S 1200 110, 1440 40 L1440 120 L0 120 Z" fill="var(--papel)"/>
+    </svg>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="intro__kicker">con amor</p>
+      <h2>Lista de regalos</h2>
+      <div class="info__linea" aria-hidden="true"><span>❀</span></div>
+      <p>Con mucho cariño preparamos esta lista para recibir a Elenna. Elige un regalo, toca
+        <strong>“Lo regalo yo”</strong> y quedará apartado para que nadie lo repita. 🤍</p>
+      <p class="demo" id="avisoDemo" hidden>Modo demo: las reservas solo se guardan en este navegador.</p>
+    </section>
+
+    <section class="filtros">
+      <div class="chips" id="chips"></div>
+      <div class="filtros__fila">
+        <label class="check"><input type="checkbox" id="chkDisp" checked> Solo disponibles</label>
+      </div>
+      <p class="progreso" id="progreso"></p>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite">
+      <p class="cargando">Cargando regalos…</p>
+    </section>
+
+    <section class="nequi" id="secNequi" hidden>
+      <h2>¿Prefieres dar un aporte?</h2>
+      <p>También puedes enviar tu aporte por Nequi:</p>
+      <p class="nequi__num" id="txtNequi"></p>
+      <button class="btn btn--suave" id="btnCopiar">Copiar número</button>
+    </section>
+  </main>
+
+  <footer>Hecho con amor para Elenna 🦌🐰🦊</footer>
+
+  <dialog id="modal">
+    <form id="frm" method="dialog">
+      <h3>Reservar regalo</h3>
+      <p class="modal__regalo" id="mRegalo"></p>
+      <label>Tu nombre *<input id="fNombre" required maxlength="60" autocomplete="name"></label>
+      <label>Teléfono (opcional)<input id="fTel" maxlength="20" inputmode="tel" autocomplete="tel"></label>
+      <label>Mensaje para Elenna (opcional)<textarea id="fMsg" maxlength="300" rows="3"></textarea></label>
+      <p class="modal__error" id="mError"></p>
+      <div class="modal__acciones">
+        <button type="button" class="btn btn--suave" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="btn" id="btnConfirmar">Confirmar 🎁</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="gifts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
