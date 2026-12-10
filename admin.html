@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Reservas · Baby Shower de Elenna</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background:
+      radial-gradient(ellipse 60% 30% at 50% 0%, rgba(233,168,180,.28), transparent 70%),
+      radial-gradient(ellipse 40% 30% at 100% 60%, rgba(155,176,138,.12), transparent 70%),
+      var(--papel); }
+    .adm { max-width: 980px; margin: 0 auto; padding: 2.4rem 1.1rem 4rem; }
+    .adm__cab { text-align: center; }
+    .adm__kicker { font-family: "Great Vibes", cursive; font-size: 2.2rem; color: var(--rosa-fuerte); margin: 0 0 -.5rem; }
+    .adm__titulo { font-family: "Cormorant Garamond", serif; font-weight: 700; color: var(--dorado); font-size: clamp(2.2rem, 8vw, 3.2rem); margin: 0; }
+    .adm__sub { color: #8a7262; margin: .3rem 0 0; font-size: .95rem; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.8rem 0 1rem; }
+    .stat { background: rgba(255,255,255,.85); border-radius: 18px; padding: 1rem .6rem; text-align: center;
+      box-shadow: 0 10px 30px rgba(201,122,138,.12), inset 0 0 0 5px #fff, inset 0 0 0 6px var(--dorado-claro); }
+    .stat b { display: block; font-family: "Cormorant Garamond", serif; font-size: 2.4rem; line-height: 1; color: var(--rosa-fuerte); }
+    .stat small { text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; color: #8a7262; }
+    .barra { height: 8px; border-radius: 99px; background: #f1e4dc; overflow: hidden; margin: .4rem 0 2rem; }
+    .barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--rosa), var(--dorado)); border-radius: 99px; transition: width .6s; }
+
+    .tabs { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .tab { border: 1px solid var(--rosa); background: #fff; color: var(--texto); padding: .45rem 1rem; border-radius: 99px;
+      font: 600 .92rem "Nunito", sans-serif; cursor: pointer; }
+    .tab.activo { background: var(--rosa); color: #fff; }
+    .seccion[hidden] { display: none; }
+
+    .reserva { display: grid; grid-template-columns: 92px 1fr; gap: 1rem; align-items: start; background: rgba(255,255,255,.9);
+      border-radius: 20px; padding: 1rem; margin-bottom: .9rem;
+      box-shadow: 0 10px 30px rgba(201,122,138,.10), inset 0 0 0 5px #fff, inset 0 0 0 6px var(--dorado-claro); }
+    .reserva img { width: 92px; height: 92px; object-fit: contain; border-radius: 14px; background: #fff; mix-blend-mode: multiply; }
+    .reserva__regalo { font-family: "Cormorant Garamond", serif; font-size: 1.3rem; font-weight: 700; margin: 0; line-height: 1.15; }
+    .reserva__quien { margin: .25rem 0 0; font-weight: 700; color: var(--rosa-fuerte); }
+    .reserva__fecha { font-size: .8rem; color: #a08672; margin: .1rem 0 0; }
+    .reserva__msg { margin: .7rem 0 0; padding: .6rem .8rem; border-left: 3px solid var(--rosa); background: var(--rosa-claro);
+      border-radius: 0 12px 12px 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.12rem; }
+    .acciones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
+    .chip-acc { display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; font: 700 .85rem "Nunito", sans-serif;
+      padding: .35rem .8rem; border-radius: 99px; border: 1px solid var(--dorado-claro); color: var(--texto); background: #fff; }
+    .chip-acc--wa { border-color: #8fd1a5; color: #1f7a45; }
+
+    .mensaje { break-inside: avoid; background: #fff; border-radius: 20px; padding: 1.2rem 1.2rem 1rem; margin: 0 0 1rem;
+      box-shadow: 0 10px 30px rgba(201,122,138,.10), inset 0 0 0 5px #fff, inset 0 0 0 6px var(--dorado-claro); position: relative; }
+    .mensaje::before { content: "“"; position: absolute; top: -.2rem; left: .7rem; font-family: "Cormorant Garamond", serif; font-size: 4rem; color: var(--rosa); opacity: .5; line-height: 1; }
+    .mensaje p { font-family: "Cormorant Garamond", serif; font-size: 1.25rem; font-style: italic; margin: .6rem 0 .6rem; line-height: 1.35; }
+    .mensaje footer { padding: 0; font-family: "Great Vibes", cursive; font-size: 1.5rem; color: var(--rosa-fuerte); text-align: right; }
+    .muro { columns: 2 280px; column-gap: 1rem; }
+
+    .pendientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; }
+    .pend { background: #fff; border-radius: 18px; padding: .8rem; text-align: center; box-shadow: inset 0 0 0 1px var(--dorado-claro); }
+    .pend img { width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
+    .pend p { font-family: "Cormorant Garamond", serif; font-weight: 700; margin: .3rem 0 0; line-height: 1.15; }
+
+    .vacio { text-align: center; color: #8a7262; font-style: italic; padding: 2rem 0; }
+    .barra-sup { display: flex; justify-content: center; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+
+    .login { max-width: 22rem; margin: 3rem auto 0; text-align: center; background: rgba(255,255,255,.9); border-radius: 22px; padding: 1.6rem;
+      box-shadow: 0 10px 30px rgba(201,122,138,.12), inset 0 0 0 5px #fff, inset 0 0 0 6px var(--dorado-claro); }
+    .login input { width: 100%; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--dorado-claro); font: 1rem "Nunito", sans-serif; margin: .8rem 0; }
+    .login .error { color: #b5414f; min-height: 1.2em; font-size: .9rem; margin: 0 0 .6rem; }
+  </style>
+</head>
+<body>
+  <div class="adm">
+    <header class="adm__cab">
+      <p class="adm__kicker">Reservas del</p>
+      <h1 class="adm__titulo">Baby shower de Elenna</h1>
+      <p class="adm__sub" id="actualizado"></p>
+    </header>
+
+    <form class="login" id="login" hidden>
+      <h3>Acceso privado</h3>
+      <p>Escribe la clave para ver las reservas y los mensajes.</p>
+      <input id="clave" type="password" autocomplete="current-password" placeholder="Clave" required>
+      <p class="error" id="errLogin"></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+
+    <div id="panel" hidden>
+      <section class="stats">
+        <div class="stat"><b id="sReservados">0</b><small>reservados</small></div>
+        <div class="stat"><b id="sPendientes">0</b><small>por reservar</small></div>
+        <div class="stat"><b id="sMensajes">0</b><small>mensajes</small></div>
+      </section>
+      <div class="barra"><span id="barra" style="width:0"></span></div>
+
+      <nav class="tabs">
+        <button class="tab activo" data-tab="reservas">🎁 Quién regala qué</button>
+        <button class="tab" data-tab="mensajes">💌 Mensajes</button>
+        <button class="tab" data-tab="pendientes">🌷 Por reservar</button>
+      </nav>
+
+      <section class="seccion" id="tab-reservas"></section>
+      <section class="seccion" id="tab-mensajes" hidden></section>
+      <section class="seccion" id="tab-pendientes" hidden></section>
+
+      <div class="barra-sup">
+        <button class="btn btn--suave" id="btnRecargar">↻ Actualizar</button>
+        <button class="btn btn--suave" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+  (() => {
+    const API = window.CONFIG.API_URL;
+    const KEY_LS = "elenna_admin_key";
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const lsGet = () => { try { return localStorage.getItem(KEY_LS); } catch { return null; } };
+    const lsSet = (v) => { try { v ? localStorage.setItem(KEY_LS, v) : localStorage.removeItem(KEY_LS); } catch {} };
+
+    // Permite entrar con un enlace privado: admin.html#k=CLAVE (el # no viaja al servidor)
+    const m = location.hash.match(/k=([^&]+)/);
+    if (m) { lsSet(decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname); }
+
+    const fechaBonita = (iso) => {
+      const d = new Date(iso); if (isNaN(d)) return "";
+      return d.toLocaleString("es-CO", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" });
+    };
+    const waLink = (tel) => {
+      let n = String(tel).replace(/\D/g, "");
+      if (n.length === 10 && n.startsWith("3")) n = "57" + n;
+      return n.length >= 10 ? "https://wa.me/" + n : "";
+    };
+
+    async function cargar() {
+      const key = lsGet();
+      if (!key) return mostrarLogin();
+      $("actualizado").textContent = "Cargando…";
+      try {
+        const r = await fetch(API + "?action=admin&key=" + encodeURIComponent(key), { cache: "no-store" }).then((r) => r.json());
+        if (!r.ok) { lsSet(null); return mostrarLogin("Clave incorrecta"); }
+        pintar(r);
+      } catch (e) {
+        $("actualizado").textContent = "No se pudo conectar. Intenta de nuevo.";
+      }
+    }
+
+    function mostrarLogin(err) {
+      $("panel").hidden = true; $("login").hidden = false;
+      $("actualizado").textContent = "";
+      $("errLogin").textContent = err || "";
+    }
+
+    function pintar({ regalos, reservas }) {
+      $("login").hidden = true; $("panel").hidden = false;
+      const porId = Object.fromEntries(regalos.map((g) => [g.id, g]));
+      const total = regalos.reduce((a, g) => a + g.cantidad, 0);
+      const hechos = regalos.reduce((a, g) => a + Math.min(g.reservados, g.cantidad), 0);
+      const conMsg = reservas.filter((r) => r.mensaje.trim());
+      $("sReservados").textContent = hechos;
+      $("sPendientes").textContent = total - hechos;
+      $("sMensajes").textContent = conMsg.length;
+      $("barra").style.width = (total ? (hechos / total) * 100 : 0) + "%";
+      $("actualizado").textContent = "Actualizado " + new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
+
+      const lista = [...reservas].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+      $("tab-reservas").innerHTML = lista.length ? lista.map((r) => {
+        const g = porId[r.id] || {};
+        const wa = waLink(r.telefono);
+        return `<article class="reserva">
+          ${g.imagen ? `<img src="${esc(g.imagen)}" alt="">` : `<div class="card__emoji">${esc(g.emoji || "🎁")}</div>`}
+          <div>
+            <h3 class="reserva__regalo">${esc(r.regalo)}</h3>
+            <p class="reserva__quien">${esc(r.nombre)}</p>
+            <p class="reserva__fecha">${esc(fechaBonita(r.fecha))}</p>
+            ${r.mensaje.trim() ? `<p class="reserva__msg">${esc(r.mensaje)}</p>` : ""}
+            ${r.telefono ? `<div class="acciones">
+              <a class="chip-acc" href="tel:${esc(r.telefono.replace(/[^\d+]/g, ""))}">📞 ${esc(r.telefono)}</a>
+              ${wa ? `<a class="chip-acc chip-acc--wa" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ""}
+            </div>` : ""}
+          </div>
+        </article>`;
+      }).join("") : '<p class="vacio">Todavía nadie ha reservado. ¡Ya llegarán! 🌸</p>';
+
+      $("tab-mensajes").innerHTML = conMsg.length
+        ? `<div class="muro">${conMsg.map((r) => `<blockquote class="mensaje"><p>${esc(r.mensaje)}</p><footer>${esc(r.nombre)}</footer></blockquote>`).join("")}</div>`
+        : '<p class="vacio">Aún no hay mensajes para Elenna.</p>';
+
+      const pend = regalos.filter((g) => g.reservados < g.cantidad);
+      $("tab-pendientes").innerHTML = pend.length
+        ? `<div class="pendientes">${pend.map((g) => `<div class="pend">${g.imagen ? `<img src="${esc(g.imagen)}" alt="">` : ""}<p>${esc(g.nombre)}</p></div>`).join("")}</div>`
+        : '<p class="vacio">¡Todos los regalos tienen dueño! 🎉</p>';
+    }
+
+    document.querySelector(".tabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".tab"); if (!b) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("activo", t === b));
+      ["reservas", "mensajes", "pendientes"].forEach((t) => ($("tab-" + t).hidden = t !== b.dataset.tab));
+    });
+    $("login").addEventListener("submit", (e) => { e.preventDefault(); lsSet($("clave").value.trim()); $("clave").value = ""; cargar(); });
+    $("btnRecargar").onclick = cargar;
+    $("btnSalir").onclick = () => { lsSet(null); mostrarLogin(); };
+    cargar();
+  })();
+  </script>
+</body>
+</html>
