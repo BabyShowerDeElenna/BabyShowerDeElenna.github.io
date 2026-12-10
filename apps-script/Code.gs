@@ -5,6 +5,8 @@
  * 3) Implementar → Nueva implementación → Aplicación web
  *    Ejecutar como: Yo · Quién tiene acceso: Cualquier persona → copia la URL en config.js
  */
+// Clave de la página de administración (solo en tu Apps Script, nunca en GitHub)
+const ADMIN_KEY = 'PON_AQUI_TU_CLAVE';
 const HOJA_REGALOS = 'Regalos';
 const HOJA_RESERVAS = 'Reservas';
 const COLS_REGALOS = ['id', 'nombre', 'categoria', 'cantidad', 'link', 'imagen', 'emoji'];
@@ -31,8 +33,15 @@ function setup() {
 
 function doGet(e) {
   try {
-    if ((e.parameter.action || 'list') !== 'list') return json({ ok: false, error: 'Acción no válida' });
-    return json({ ok: true, regalos: listar() });
+    const action = e.parameter.action || 'list';
+    if (action === 'list') return json({ ok: true, regalos: listar() });
+    if (action === 'admin') {
+      if (!ADMIN_KEY || ADMIN_KEY === 'PON_AQUI_TU_CLAVE' || e.parameter.key !== ADMIN_KEY) {
+        return json({ ok: false, error: 'Clave incorrecta' });
+      }
+      return json({ ok: true, regalos: listar(), reservas: reservas() });
+    }
+    return json({ ok: false, error: 'Acción no válida' });
   } catch (err) {
     return json({ ok: false, error: String(err) });
   }
@@ -79,6 +88,15 @@ function listar() {
     o.reservados = conteo[o.id] || 0;
     return o; // Nunca se envían nombres de quién reservó
   });
+}
+
+function reservas() {
+  const filas = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA_RESERVAS).getDataRange().getValues().slice(1);
+  return filas.filter(f => f[1] !== '').map(f => ({
+    fecha: f[0] instanceof Date ? f[0].toISOString() : String(f[0]),
+    id: String(f[1]), regalo: String(f[2]), nombre: String(f[3]),
+    telefono: String(f[4]).replace(/^'/, ''), mensaje: String(f[5]).replace(/^'/, '')
+  }));
 }
 
 // Evita inyección de fórmulas en Sheets (=, +, -, @)
